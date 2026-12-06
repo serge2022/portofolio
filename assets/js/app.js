@@ -52,7 +52,7 @@ function itemHTML(it){
  else if(p.chat){fx='ai';media=`<div class="chat"><p class="ex">${u.ex}</p>${p.chat[lang].map((m,i)=>`<p class="${m[0]}" style="--i:${i}">${m[1]}</p>`).join('')}</div>`}
  else if(r.id==='data'){fx='data';media=curves(cm)}
  else if(wl){fx='auto';media=`<div class="gr">${miniGraph(WORKFLOWS[wl.wf],cm,640,190)}</div>`}
- return `<article class="item proj fx-${fx}" data-room="${it.room}" ${st}>${media}<div class="p-txt"><h3 class="p-name">${spl(tr(p.name))}</h3><p class="p-status">${tr(p.status)}</p><p class="p-desc">${spw(tr(p.desc))}</p><p class="p-stack">${p.stack}</p><div class="p-links">${links}</div></div></article>`;
+ return `<article class="item proj fx-${fx}" data-room="${it.room}" ${st}>${media}<div class="p-txt"><h3 class="p-name">${spl(tr(p.name))}</h3><p class="p-status">${tr(p.status)}</p><p class="p-desc">${spw(tr(p.desc))}</p><p class="p-stack">${tr(p.stack)}</p><div class="p-links">${links}</div></div></article>`;
 }
 const slugOf=p=>(typeof p.name==='string'?p.name:p.name.fr).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const FLATUI=()=>innerWidth<1024||matchMedia('(pointer:coarse)').matches;
